@@ -86,7 +86,7 @@ function PlaceInput({ label, placeholder, text, onChange, onSwap, showSwap }: {
             onChange={e => { setDisplay(e.target.value); if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => search(e.target.value), 250) }}
             onFocus={() => { if (suggestions.length) setOpen(true) }}
             onBlur={() => setTimeout(() => setOpen(false), 200)}
-            style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--paper)', color: 'var(--ink)', fontSize: 15, outline: 'none', boxSizing: 'border-box' }}
+            style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--paper)', color: 'var(--ink)', fontSize: 'max(16px, 1rem)', outline: 'none', boxSizing: 'border-box' }}
           />
         </div>
         {showSwap && onSwap && (
@@ -175,7 +175,7 @@ export default function App() {
   )
   const compared = flights.filter(f => compareIds.has(f.id)).sort((a, b) => a.price - b.price)
 
-  const inputBase: React.CSSProperties = { width: '100%', minWidth: 0, padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--paper)', color: 'var(--ink)', fontSize: 14, outline: 'none', boxSizing: 'border-box' }
+  const inputBase: React.CSSProperties = { width: '100%', minWidth: 0, padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--paper)', color: 'var(--ink)', fontSize: 'max(16px, 1rem)', outline: 'none', boxSizing: 'border-box' }
   const labelBase: React.CSSProperties = { fontSize: 11, fontWeight: 600, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: 4 }
   const cardBase: React.CSSProperties = { border: '1px solid var(--line)', borderRadius: 14, background: 'var(--panel)', padding: 16 }
 
